@@ -6,6 +6,7 @@
   "description": "Scholera take-home: should we turn on the AI grader?",
   "scripts": {
     "grade": "tsx src/grade-one.ts",
+    "demo": "tsx src/demo.ts",
     "eval": "tsx src/eval.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

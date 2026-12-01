@@ -4,9 +4,13 @@ import { openai } from "@ai-sdk/openai";
 import { anthropic } from "@ai-sdk/anthropic";
 import type { LanguageModel } from "ai";
 
+export function getModelSpec(): string {
+  return process.env.MODEL ?? "google:gemini-2.5-flash-lite";
+}
+
 // MODEL looks like "google:gemini-2.5-flash-lite". Change it in .env.
 export function getModel(): LanguageModel {
-  const spec = process.env.MODEL ?? "google:gemini-2.5-flash-lite";
+  const spec = getModelSpec();
   const [provider, ...rest] = spec.split(":");
   const id = rest.join(":");
   if (!id) throw new Error(`MODEL should look like provider:model-id, got "${spec}"`);
